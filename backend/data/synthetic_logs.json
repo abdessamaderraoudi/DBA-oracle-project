@@ -1,0 +1,8 @@
+[
+  {"id": 1, "timestamp": "2026-01-14 09:00:00", "user": "SCOTT", "ip": "192.168.1.10", "query": "SELECT * FROM emp WHERE id=50", "status": "SUCCESS"},
+  {"id": 2, "timestamp": "2026-01-14 09:15:00", "user": "HR", "ip": "192.168.1.12", "query": "UPDATE salary SET amount=5000 WHERE id=10", "status": "SUCCESS"},
+  {"id": 3, "timestamp": "2026-01-14 09:20:00", "user": "WEB_APP", "ip": "10.0.0.5", "query": "SELECT * FROM users WHERE username='admin' --", "status": "SUCCESS"}, 
+  {"id": 4, "timestamp": "2026-01-14 09:22:00", "user": "WEB_APP", "ip": "10.0.0.5", "query": "SELECT * FROM products WHERE id=10 OR 1=1", "status": "SUCCESS"},
+  {"id": 5, "timestamp": "2026-01-14 03:00:00", "user": "SYSTEM", "ip": "45.33.22.11", "query": "DROP TABLE audit_log", "status": "FAILURE"},
+  {"id": 6, "timestamp": "2026-01-14 10:00:00", "user": "SCOTT", "ip": "192.168.1.10", "query": "SELECT count(*) FROM orders", "status": "SUCCESS"}
+]

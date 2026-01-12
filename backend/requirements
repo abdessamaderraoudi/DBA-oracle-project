@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+oracledb          # Remplaçant moderne de cx_Oracle demandé par le projet
+chromadb          # Pour le RAG (Module 2)
+pydantic
+requests
+pyyaml            # Pour lire prompts.yaml
+pandas            # Pour manipuler les extractions de données

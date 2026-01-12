@@ -1,0 +1,355 @@
+/* =========================================
+   1. VARIABLES & RESET (Oracle Palette)
+   ========================================= */
+:root {
+    /* Oracle Brand Colors */
+    --oracle-red: #C74634;        /* Le rouge officiel */
+    --oracle-dark: #312D2A;       /* Gris très sombre (Sidebar) */
+    --oracle-bg: #F8F7F5;         /* Fond beige/gris chaud (Redwood) */
+    --card-bg: #FFFFFF;
+    --text-main: #161513;
+    --text-muted: #595959;
+    --border-color: #E0E0E0;
+    
+    /* Functional Colors */
+    --success: #007F3F; /* Oracle Green */
+    --warning: #F59F00;
+    --danger: #D63939;
+    
+    /* Spacing & Effects */
+    --radius: 4px; /* Oracle utilise des coins peu arrondis */
+    --shadow: 0 1px 4px rgba(0,0,0,0.1);
+    --font-stack: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-stack);
+}
+
+body {
+    background-color: var(--oracle-bg);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden; /* Empêche le scroll global */
+}
+
+/* =========================================
+   2. SIDEBAR (Style Console OCI)
+   ========================================= */
+.sidebar {
+    width: 260px;
+    background-color: var(--oracle-dark);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid #1a1817;
+}
+
+/* Transformation du H2 en "Logo Oracle" */
+.sidebar h2 {
+    background-color: #1F1D1B; /* En-tête plus sombre */
+    padding: 20px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #444;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar h2 i {
+    color: var(--oracle-red); /* L'icône devient le rouge Oracle */
+    font-size: 20px;
+}
+
+.sidebar nav {
+    padding-top: 20px;
+    flex: 1;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    color: #b0b0b0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.sidebar nav a:hover {
+    background-color: rgba(255,255,255,0.05);
+    color: white;
+}
+
+/* État Actif (Simulé via la classe active du HTML) */
+.sidebar nav a.active {
+    background-color: rgba(199, 70, 52, 0.15); /* Rouge transparent */
+    color: #fff;
+    border-left-color: var(--oracle-red);
+    font-weight: 600;
+}
+
+.sidebar nav a i {
+    width: 25px;
+    text-align: center;
+    margin-right: 10px;
+}
+
+/* Zone de statut en bas */
+.status-box {
+    padding: 20px;
+    background-color: #1F1D1B;
+    border-top: 1px solid #444;
+    font-size: 12px;
+    color: #888;
+}
+
+.status.pending::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--success);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 5px var(--success);
+}
+
+/* =========================================
+   3. MAIN CONTENT
+   ========================================= */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 40px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 300; /* Oracle utilise des titres fins */
+    color: var(--text-main);
+}
+
+/* =========================================
+   4. CARDS & CONTAINERS
+   ========================================= */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.card-header {
+    background-color: #fff;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.card-header h2 i {
+    color: var(--text-muted);
+    margin-right: 8px;
+}
+
+/* =========================================
+   5. TABLES (Data Grid style)
+   ========================================= */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+thead {
+    background-color: #FAFAFA;
+}
+
+th {
+    text-align: left;
+    padding: 12px 20px;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 2px solid #eee;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f5f5f5;
+    color: #333;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #fcfcfc;
+}
+
+/* =========================================
+   6. INTERACTIVE ELEMENTS (Buttons & Inputs)
+   ========================================= */
+.btn-primary {
+    background-color: var(--oracle-red) !important; /* Force override */
+    color: white;
+    border: 1px solid var(--oracle-red);
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background-color: #a63a2b !important;
+    border-color: #a63a2b;
+}
+
+input[type="text"], select {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+    background-color: #fff;
+    transition: border 0.3s;
+}
+
+input[type="text"]:focus, select:focus {
+    border-color: var(--oracle-red);
+    box-shadow: 0 0 0 2px rgba(199, 70, 52, 0.1);
+}
+
+/* =========================================
+   7. CHAT SPECIFIC
+   ========================================= */
+.chat-container {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: #fff;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-history {
+    flex: 1;
+    padding: 20px;
+    background-color: #fdfdfd;
+    overflow-y: auto;
+}
+
+.chat-input-area {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    background: #fff;
+    display: flex;
+    gap: 10px;
+}
+
+.message {
+    margin-bottom: 15px;
+    display: flex;
+}
+
+.message.bot .bubble {
+    background-color: #f1f1f1;
+    color: var(--text-main);
+    border-top-left-radius: 2px;
+}
+
+.message.user .bubble { /* Si tu ajoutes des messages utilisateur via JS */
+    background-color: var(--oracle-red);
+    color: white;
+    margin-left: auto;
+    border-top-right-radius: 2px;
+}
+
+.bubble {
+    padding: 12px 18px;
+    border-radius: 18px;
+    max-width: 80%;
+    line-height: 1.5;
+    font-size: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* =========================================
+   8. SECURITY & UTILS
+   ========================================= */
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Exemple de ciblage pour le score */
+#sec-score {
+    background-color: #eee;
+    color: #666;
+}
+
+/* Cacher les sections non actives proprement */
+div[id^="section-"] {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile responsive de base */
+@media (max-width: 768px) {
+    body { flex-direction: column; overflow: auto; }
+    .sidebar { width: 100%; height: auto; }
+    .main-content { padding: 15px; }
+    header { flex-direction: column; gap: 15px; align-items: flex-start; }
+}

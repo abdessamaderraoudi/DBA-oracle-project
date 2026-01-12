@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBA AI Platform 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2><i class="fas fa-database"></i> DBA ORACLE</h2>
+        <nav>
+            <a href="#" onclick="showSection('dashboard')" class="active"><i class="fas fa-tachometer-alt"></i> Supervision</a>
+            <a href="#" onclick="showSection('chat')"><i class="fas fa-robot"></i> Assistant IA</a>
+            <a href="#" onclick="showSection('security')"><i class="fas fa-shield-alt"></i> Sécurité</a>
+            <a href="#" onclick="showSection('backup')"><i class="fas fa-hdd"></i> Sauvegardes</a>
+        </nav>
+        <div class="status-box">
+            <span id="status-indicator" class="status pending">Check...</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div id="section-dashboard">
+            <header>
+                <h1>Tableau de Bord Supervision</h1>
+                <button class="btn-primary" onclick="refreshAll()"><i class="fas fa-sync"></i> Actualiser</button>
+            </header>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Performance SQL</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Execs</th><th>SQL ID</th><th>Requête</th><th>CPU (µs)</th></tr>
+                        </thead>
+                        <tbody id="perf-body"><tr><td colspan="4">Chargement...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        
+        <div id="section-chat" style="display: none;">
+            <header>
+                <h1>Assistant Oracle Intelligent</h1>
+            </header>
+            
+            <div class="chat-container">
+                <div class="chat-history" id="chat-history">
+                    <div class="message bot">
+                        <div class="bubble">Bonjour ! Je suis votre assistant DBA. Je peux analyser les logs, la doc Oracle et les performances. Posez-moi une question.</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="user-input" placeholder="Ex: Comment optimiser une requête lente ?" onkeypress="handleEnter(event)">
+                    <button class="btn-primary" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="section-backup" style="display: none;">
+            <header>
+                <h1>Disaster Recovery Center (RMAN)</h1>
+            </header>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-save"></i> Stratégie Sauvegarde</h2>
+                        <button class="btn-primary" onclick="analyzeBackup()">Analyser</button>
+                    </div>
+                    <div style="padding: 20px;" id="backup-result">
+                        <p>Cliquez pour analyser la volumétrie et proposer une stratégie.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-band-aid"></i> Assistant Restauration</h2>
+                    </div>
+                    <div style="padding: 20px;">
+                        <label>Incident détecté :</label>
+                        <select id="incident-select" style="width: 100%; padding: 10px; margin: 10px 0;">
+                            <option value="loss_datafile">Perte d'un fichier de données (Datafile)</option>
+                            <option value="loss_controlfile">Perte des fichiers de contrôle</option>
+                            <option value="table_drop">Table supprimée par erreur (DROP)</option>
+                        </select>
+                        <button class="btn-primary" style="background: #e67e22; width: 100%;" onclick="generateRecovery()">Générer Script RMAN</button>
+                        
+                        <div id="recovery-result" style="margin-top: 15px; background: #2c3e50; color: #2ecc71; padding: 15px; border-radius: 5px; font-family: monospace; display: none; white-space: pre-wrap;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="section-security" style="display: none;">
+            <header>
+                <h1>Centre de Sécurité</h1>
+                <button class="btn-primary" onclick="runSecurityScan()">Lancer un Audit</button>
+            </header>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Rapport de Vulnérabilité</h2>
+                    <span class="badge" id="sec-score">Non audité</span>
+                </div>
+                <div style="padding: 20px;">
+                    <div id="sec-risks">
+                        <p>Cliquez sur "Lancer un Audit" pour analyser la base.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 20px; border-left: 5px solid #e74c3c;">
+                <div class="card-header">
+                    <h2><i class="fas fa-virus"></i> Détection d'Intrusions (IDS)</h2>
+                    <button class="btn-primary" onclick="scanAnomalies()" style="background:#c0392b;">Scanner Logs</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Niveau</th>
+                                <th>Utilisateur</th>
+                                <th>Requête Suspecte</th>
+                                <th>Raison(s)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="anomalies-body">
+                            <tr><td colspan="4" style="text-align:center">En attente de scan...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

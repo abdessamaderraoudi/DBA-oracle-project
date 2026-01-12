@@ -1,0 +1,18 @@
+-- SECONDE 1: ERREURS COURANTES --
+ORA-01017: invalid username/password; logon denied.
+Cause: Le mot de passe est incorrect ou l'utilisateur est verrouillé.
+Solution: Vérifier les identifiants ou déverrouiller le compte avec ALTER USER username ACCOUNT UNLOCK.
+
+ORA-12541: TNS:no listener.
+Cause: Le listener Oracle n'est pas démarré sur le serveur cible.
+Solution: Démarrer le listener via la commande 'lsnrctl start'.
+
+-- SECTION 2: SÉCURITÉ --
+Best Practice Audit: Il est recommandé d'activer l'audit unifié (Unified Auditing) pour réduire l'impact sur les performances.
+Les privilèges DBA ne doivent jamais être accordés aux comptes applicatifs.
+Pour vérifier les utilisateurs à hauts privilèges : SELECT * FROM DBA_SYS_PRIVS WHERE PRIVILEGE = 'DBA';
+
+-- SECTION 3: PERFORMANCE --
+Si une requête est lente (High CPU), vérifier d'abord s'il manque un index sur les colonnes de la clause WHERE.
+Utiliser V$SQLAREA pour identifier les requêtes consommatrices.
+L'événement d'attente 'db file scattered read' indique souvent un Full Table Scan (lecture complète de table) qui pourrait nécessiter un index.
